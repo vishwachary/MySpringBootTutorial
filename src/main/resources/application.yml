@@ -3,6 +3,13 @@ spring:
     active: qa   # this is still allowed (only at the top level)
 
 #java -jar <jar_name> --spring.profiles.active=dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+        exclude: "env,beans"
 ---
 
 spring:
