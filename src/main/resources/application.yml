@@ -1,0 +1,60 @@
+spring:
+  profiles:
+    active: qa   # this is still allowed (only at the top level)
+
+#java -jar <jar_name> --spring.profiles.active=dev
+---
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+  application:
+    name: MySpringBootTutorial
+  datasource:
+    driverClassName: org.h2.Driver
+    password: ''
+    url: jdbc:h2:tcp://localhost/~/test
+    username: sa
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+welcome:
+  message: <<<< Welcome to MySpringBootTutorial Using DEV YML Configuration>>>>
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: qa
+  application:
+    name: MySpringBootTutorial
+  datasource:
+    driverClassName: org.h2.Driver
+    password: ''
+    url: jdbc:h2:tcp://localhost/~/test
+    username: sa
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+welcome:
+  message: <<<< Welcome to MySpringBootTutorial Using QA YML Configuration>>>>
